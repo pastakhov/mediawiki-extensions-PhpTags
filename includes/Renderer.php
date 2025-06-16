@@ -115,8 +115,6 @@ class Renderer {
 	}
 
 	/**
-	 *
-	 * @global int $wgPhpTagsBytecodeExptime
 	 * @param string $source
 	 * @param \Parser $parser
 	 * @param \PPFrame $frame
@@ -311,9 +309,9 @@ Total   : %.3f sec
 	/**
 	 * Set a flag in the output object indicating that the content is dynamic and
 	 * shouldn't be cached.
-	 * @global \OutputPage $wgOut
-	 * @staticvar boolean $done
-	 * @return null
+	 *
+	 * @staticvar bool $done
+	 * @return void
 	 */
 	public static function disableParserCache() {
 		if ( self::$parserCacheDisabled === true ) {

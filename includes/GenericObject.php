@@ -61,8 +61,8 @@ class GenericObject implements \Iterator {
 	}
 
 	/**
-	 * @param $name
-	 * @param $arguments
+	 * @param string $name
+	 * @param array $arguments
 	 * @throws PhpTagsException
 	 * @throws Exception
 	 */
@@ -84,7 +84,7 @@ class GenericObject implements \Iterator {
 	}
 
 	/**
-	 * @param $class_name
+	 * @param string $class_name
 	 * @return bool
 	 */
 	public function isInstanceOf( $class_name ) {
@@ -131,7 +131,7 @@ class GenericObject implements \Iterator {
 	}
 
 	/**
-	 * @param $constantName
+	 * @param string $constantName
 	 * @throws PhpTagsException
 	 */
 	public static function getConstantValue( $constantName ) {

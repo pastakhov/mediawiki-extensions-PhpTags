@@ -2,7 +2,6 @@
 
 use PhpTags\Renderer;
 
-
 /**
  * PhpTags MediaWiki Hooks.
  *
@@ -44,7 +43,6 @@ class PhpTagsHooks implements
 	}
 
 	/**
-	 * @global int $wgPhpTagsCallsCounter
 	 * @param Parser $parser
 	 * @param string $text
 	 * @return void
@@ -57,7 +55,6 @@ class PhpTagsHooks implements
 	}
 
 	/**
-	 * @global boolean $wgPhpTagsLimitReport
 	 * @param Parser $parser
 	 * @param string $limitReport
 	 * @return void
@@ -70,6 +67,9 @@ class PhpTagsHooks implements
 		}
 	}
 
+	/**
+	 * @return void
+	 */
 	public static function onRegistration() {
 		global $wgPhpTagsLimitReport, $wgPhpTagsCallsCounter;
 
