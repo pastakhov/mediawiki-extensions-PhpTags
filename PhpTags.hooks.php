@@ -11,7 +11,11 @@ use PhpTags\Renderer;
  * @author Pavel Astakhov <pastakhov@yandex.ru>
  * @licence GNU General Public Licence 2.0 or later
  */
-class PhpTagsHooks {
+class PhpTagsHooks implements
+	\MediaWiki\Hook\ExtensionTypesHook,
+	\MediaWiki\Hook\ParserAfterTidyHook,
+	\MediaWiki\Hook\ParserFirstCallInitHook
+{
 
 	/**
 	 * @return void
@@ -25,7 +29,7 @@ class PhpTagsHooks {
 	 * @param Parser $parser
 	 * @return void
 	 */
-	public static function onParserFirstCallInit( Parser &$parser ) {
+	public function onParserFirstCallInit( $parser ) {
 		$parser->setFunctionHook( 'phptag', 'PhpTags\\Renderer::runParserFunction', Parser::SFH_OBJECT_ARGS );
 		$parser->setHook( 'phptag', 'PhpTags\\Renderer::runTagHook' );
 	}
@@ -35,7 +39,7 @@ class PhpTagsHooks {
 	 * @param array $extTypes
 	 * @return void
 	 */
-	public static function onExtensionTypes( array &$extTypes ) {
+	public function onExtensionTypes( &$extTypes ) {
 		$extTypes['phptags'] = wfMessage( 'phptags-extension-type' )->text();
 	}
 
@@ -45,7 +49,7 @@ class PhpTagsHooks {
 	 * @param string $text
 	 * @return void
 	 */
-	public static function onParserAfterTidy( $parser, &$text ) {
+	public function onParserAfterTidy( $parser, &$text ) {
 		global $wgPhpTagsCallsCounter;
 		if ( $wgPhpTagsCallsCounter > 0 ) {
 			Renderer::onParserAfterTidy( $parser, $text );

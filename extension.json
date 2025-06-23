@@ -36,12 +36,17 @@
 	"TestAutoloadClasses": {
 		"PhpTagsObjects\\PhpTagsTestClass": "tests/phpunit/includes/PhpTagsTestClass.php"
 	},
+	"HookHandlers": {
+		"main": {
+			"class": "PhpTagsHooks"
+		}
+	},
 	"Hooks": {
 		"ParserFirstCallInit": "PhpTagsHooks::onParserFirstCallInit",
 		"PhpTagsRuntimeFirstInit": "PhpTagsHooks::onPhpTagsRuntimeFirstInit",
-		"ParserLimitReport": "PhpTagsHooks::onParserLimitReport",
-		"ParserAfterTidy": "PhpTagsHooks::onParserAfterTidy",
-		"ExtensionTypes": "PhpTagsHooks::onExtensionTypes"
+		"ParserLimitReport": "main",
+		"ParserAfterTidy": "main",
+		"ExtensionTypes": "main"
 	},
 	"TrackingCategories": [
 		"phptags-compiler-error-category",
