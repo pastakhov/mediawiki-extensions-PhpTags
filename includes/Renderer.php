@@ -12,6 +12,7 @@ namespace PhpTags;
 
 use Exception;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\ResourceLoader\ResourceLoader;
 use MWException;
 use Parser;
 use PPFrame;
@@ -279,8 +280,8 @@ Total   : %.3f sec
 				$vars["ext.phptags.$key"] = $value;
 			}
 			$text = \Html::inlineScript(
-				\ResourceLoader::makeLoaderConditionalScript(
-					\ResourceLoader::makeConfigSetScript( $vars )
+				ResourceLoader::makeLoaderConditionalScript(
+					ResourceLoader::makeConfigSetScript( $vars )
 				)
 			) . $text;
 		}
